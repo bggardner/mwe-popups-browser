@@ -76,7 +76,11 @@ class MwePopups {
   }
 
   static titleFromElement(el) {
-    return el.href.substr(MwePopups.hrefPrefix.length);
+    let href = el.href;
+    if (href['baseVal']) {
+      href = href['baseVal'];
+    }
+    return href.substr(MwePopups.hrefPrefix.length);
   }
 }
 
