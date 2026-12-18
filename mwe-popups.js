@@ -50,7 +50,7 @@ class MwePopups {
           clientY: event.clientY,
           width: this.getClientRects()[0].width,
           height: this.getClientRects()[0].height,
-          offset: this.offset(),
+          offset: this.hasOwnProperty('offset') ? this.offset() : this.getBoundingClientRect(),
           clientRects: this.getClientRects(),
           windowWidth: window.innerWidth,
           windowHeight: window.innerHeight,
